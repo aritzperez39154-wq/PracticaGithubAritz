@@ -153,3 +153,20 @@ public class Main {
         }
         // Cualquier otra excepción se relanza.
     }
+    public static void convertirFecha() throws Exception{
+        try
+        {
+            // Conversión
+            DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+            LocalDate fecha = LocalDate.parse(cadena,formato);
+            JOptionPane.showMessageDialog(null,"La cadena tecleada ha sido convertida en la fecha " + fecha);
+        }
+        catch(NullPointerException e){
+            JOptionPane.showMessageDialog(null,"¿ Has tecleado la cadena con la opción a?");
+        }
+        catch(DateTimeParseException e){
+            JOptionPane.showMessageDialog(null,"La cadena tecleada no se puede convertir en una fecha");
+        }
+        // Cualquier otra excepción se relanza.
+    }
+}
