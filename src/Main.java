@@ -136,3 +136,20 @@ public class Main {
             JOptionPane.showMessageDialog(null,"¿ Has tecleado la cadena con la opción a?");
         }
     }
+    public static void convertirNumero() throws Exception{
+        try
+        {
+            if (cadena == null)
+                throw new NullPointerException("¿ Has tecleado la cadena con la opción a?");
+            // Conversión
+            int numero = Integer.parseInt(cadena);
+            JOptionPane.showMessageDialog(null,"La cadena tecleada ha sido convertida en el número " + numero);
+        }
+        catch(NullPointerException e){
+            JOptionPane.showMessageDialog(null,e.getMessage());
+        }
+        catch(NumberFormatException e){
+            JOptionPane.showMessageDialog(null,"La cadena tecleada no se puede convertir en un número");
+        }
+        // Cualquier otra excepción se relanza.
+    }
