@@ -1,13 +1,89 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-void main() {
-  //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-  // to see how IntelliJ IDEA suggests fixing it.
-  IO.println(String.format("Hello and welcome!"));
+import Excepciones.DatoDeEntradaNoValido;
 
-  for (int i = 1; i <= 5; i++) {
-    //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-    // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-    IO.println("i = " + i);
-  }
-}
+import javax.swing.*;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.util.Scanner;
+
+public class Main {
+    // Variable global que se usa en todas las funciones.
+    private static String cadena;
+
+    public static void main(String[] args) {
+        /*
+        Escribe un programa que muestre un pequeño menú con las siguientes
+        opciones:
+            a) Solicitar una cadena de caracteres.
+            b) Visualizar el carácter de la posición x de una cadena de caracteres.
+            c) Convertir la cadena de caracteres en un número entero.
+            d) Convertir la cadena de caracteres en una fecha.
+            e) Finalizar
+         */
+        try {
+            char opcion;
+            // En vez de repetitiva, se puede llamar a mostarMenu desde las distintas opciones del menú.
+            do {
+                opcion = mostrarMenu();
+                switch (opcion) {
+                    case 'a':
+                        solicitarCadena();
+                        // mostrarMenu();
+                        break;
+                    case 'b':
+                        visualizarCaracter();
+                        break;
+                    case 'c':
+                        convertirNumero();
+                        break;
+                    case 'd':
+                        convertirFecha();
+                        break;
+                }
+            }
+            while (opcion != 'e');
+        } catch (Exception e)
+        {
+            // Problemas desconocidos
+            JOptionPane.showMessageDialog(null,"Problemas desconocidos " + e.getClass());
+        }
+    }
+    public static char mostrarMenu() throws Exception {
+        char opcion=' ';
+        boolean error;
+        do {
+            try{
+                String respuesta=JOptionPane.showInputDialog("Elige una opción: \n " +
+                        "a) Teclea una cadena de caracteres\n" +
+                        " b) Visualizar un carácter" +
+                        "\n c) Convertir cadena en un número" +
+                        " \n d) Convertir cadena en una fecha" +
+                        " \n e) Salir");
+                // int n = 6/0;
+                // Han escrito más de un carácter
+                if (respuesta.length() > 1)
+                    throw new DatoDeEntradaNoValido();
+
+                // Pasar a carácter
+                opcion = respuesta.toLowerCase().charAt(0);
+
+                // Valor correcto?
+                if (opcion != 'a' && opcion != 'b' && opcion != 'c' && opcion != 'd' && opcion != 'e')
+                    throw new DatoDeEntradaNoValido();
+
+                error = false;
+            }
+            catch(DatoDeEntradaNoValido e){
+                error = true;
+                JOptionPane.showMessageDialog(null, "La opción tecleado no es válida. Teclea una letra de la a a la e");
+            }
+            catch (IndexOutOfBoundsException e) {
+                // No han escrito ningún carácter. charAt(0)
+                error = true;
+                JOptionPane.showMessageDialog(null,"Hay que indicar una opción");
+            }
+            // Cualquier otra excepción se relanza.
+        }
+        while (error);
+        return opcion;
+    }
