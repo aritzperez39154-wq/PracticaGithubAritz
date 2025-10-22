@@ -106,3 +106,33 @@ public class Main {
         }
         while (error);
     }
+    public static void visualizarCaracter() throws Exception{
+        boolean error=true;
+        try {
+            do {
+                try {
+                    // Entrada de dato
+                    int posicion = Integer.parseInt(JOptionPane.showInputDialog("Teclea la posición del carácter que quieres visualizar"));
+                    // No compruebo si la posición existe, dejo que salte la excepción
+                    JOptionPane.showMessageDialog(null,"El carácter de la posición " + posicion + " en la cadena " +
+                            cadena + " es " + cadena.charAt(posicion));
+                    error = false;
+                }
+                catch (NumberFormatException e)
+                {
+                    JOptionPane.showMessageDialog(null,"La posición es un dato numérico");
+                }
+                catch (IndexOutOfBoundsException e)
+                {
+                    JOptionPane.showMessageDialog(null,"La posición tecleada no existe. Debe ser un número de 0 a " +
+                            (cadena.length() - 1));
+                }
+            }
+            while (error);
+        }
+
+        // Fuera de la repetitiva para que pueda teclear la cadena.
+        catch(NullPointerException e){
+            JOptionPane.showMessageDialog(null,"¿ Has tecleado la cadena con la opción a?");
+        }
+    }
