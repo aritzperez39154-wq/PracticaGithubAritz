@@ -87,3 +87,22 @@ public class Main {
         while (error);
         return opcion;
     }
+    public static void solicitarCadena() throws Exception{
+        boolean error;
+        do {
+            try{
+                // Entrada de dato
+                cadena = JOptionPane.showInputDialog("Teclea una cadena de caracteres");
+                // Validación
+                if (cadena.isEmpty())
+                    throw new DatoDeEntradaNoValido();
+                error = false;
+            }
+            catch(DatoDeEntradaNoValido e){
+                JOptionPane.showMessageDialog(null,"La cadena no puede estar vacía. Teclea cualquier conjunto de caracteres");
+                error = true;
+            }
+            // Cualquier otra excepción se relanza.
+        }
+        while (error);
+    }
